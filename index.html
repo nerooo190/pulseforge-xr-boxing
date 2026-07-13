@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071018" />
+    <meta name="description" content="PulseForge — WebXR Rhythm Boxing zu deiner eigenen Musik." />
+    <title>PulseForge // XR Boxing</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="3D Boxarena"></canvas>
+      <div class="noise" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button class="brand" data-screen="home" aria-label="Zur Startseite">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>PULSE<span>FORGE</span></span>
+        </button>
+        <nav class="main-nav" aria-label="Hauptnavigation">
+          <button class="nav-btn active" data-screen="home">Training</button>
+          <button class="nav-btn" data-screen="playlist">Playlist</button>
+          <button class="nav-btn" data-screen="party">Party</button>
+        </nav>
+        <div class="top-actions">
+          <span id="xr-status" class="status-pill"><i></i> XR CHECK</span>
+          <button id="sound-toggle" class="icon-btn" aria-label="Sound an oder aus">♪</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="home-screen" class="screen active">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>01</span> BOX TO ANY BEAT</p>
+            <h1>DEIN SONG.<br /><em>DEIN FIGHT.</em></h1>
+            <p class="lede">Lade einen Track hoch. PulseForge findet den Beat und verwandelt ihn in ein intensives Box-Workout — im Browser oder in VR.</p>
+            <div class="hero-actions">
+              <button id="quick-start" class="primary-btn"><span>Demo starten</span><b>→</b></button>
+              <button id="upload-hero" class="secondary-btn">＋ Song laden</button>
+            </div>
+            <div class="mini-specs">
+              <span><b>04</b> Modi</span>
+              <span><b>LIVE</b> Beat-Analyse</span>
+              <span><b>XR</b> Ready</span>
+            </div>
+          </div>
+
+          <div class="machine-callout" aria-hidden="true">
+            <span>6-PAD RHYTHM ARRAY</span>
+            <i></i>
+            <small>360° REACTION TRAINING</small>
+          </div>
+
+          <div class="mode-dock" aria-label="Spielmodus auswählen">
+            <div class="dock-heading">
+              <span>TRAININGSMODUS</span>
+              <small id="mode-count">01 / 04</small>
+            </div>
+            <div class="mode-grid">
+              <button class="mode-card selected" data-mode="machine">
+                <span class="mode-number">01</span>
+                <span class="mode-icon machine-icon"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <strong>Beat Machine</strong>
+                <small>6 LED-Ziele · Präzision</small>
+              </button>
+              <button class="mode-card" data-mode="bag">
+                <span class="mode-number">02</span>
+                <span class="mode-icon bag-icon"></span>
+                <strong>Heavy Bag</strong>
+                <small>Power · Ausdauer</small>
+              </button>
+              <button class="mode-card" data-mode="rival">
+                <span class="mode-number">03</span>
+                <span class="mode-icon rival-icon"><i></i></span>
+                <strong>Neon Rival</strong>
+                <small>Fight · Deckung</small>
+              </button>
+              <button class="mode-card" data-mode="reflex">
+                <span class="mode-number">04</span>
+                <span class="mode-icon reflex-icon"><i></i></span>
+                <strong>Reflex Rush</strong>
+                <small>Tempo · Reaktion</small>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="playlist-screen" class="screen panel-screen">
+          <div class="panel-title">
+            <p class="eyebrow"><span>02</span> MUSIC LAB</p>
+            <h2>DEINE <em>PLAYLIST.</em></h2>
+            <p>Audiodateien bleiben auf deinem Gerät. Die Analyse läuft vollständig lokal im Browser.</p>
+          </div>
+          <div class="playlist-layout">
+            <div id="drop-zone" class="drop-zone">
+              <span class="upload-pulse">＋</span>
+              <strong>Songs hier ablegen</strong>
+              <p>MP3, WAV, M4A, OGG</p>
+              <button id="upload-playlist" class="secondary-btn">Dateien auswählen</button>
+            </div>
+            <div class="track-panel glass-panel">
+              <div class="panel-toolbar">
+                <div><strong>SETLIST</strong><span id="track-total">1 Track</span></div>
+                <button id="clear-playlist" class="text-btn">Uploads löschen</button>
+              </div>
+              <ol id="track-list" class="track-list"></ol>
+              <div class="playlist-footer">
+                <div id="playlist-duration"><small>DAUER</small><strong>01:30</strong></div>
+                <button id="start-playlist" class="primary-btn small"><span>Playlist boxen</span><b>→</b></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="party-screen" class="screen panel-screen">
+          <div class="panel-title">
+            <p class="eyebrow"><span>03</span> LOCAL PARTY</p>
+            <h2>GEMEINSAM <em>SCHWITZEN.</em></h2>
+            <p>Bis zu vier Spieler treten nacheinander zum selben Beat an. Höchster Score gewinnt.</p>
+          </div>
+          <div class="party-layout">
+            <div class="glass-panel party-config">
+              <label>RUNDE</label>
+              <div class="segment-control" id="round-length">
+                <button data-seconds="30" class="active">30s</button>
+                <button data-seconds="45">45s</button>
+                <button data-seconds="60">60s</button>
+              </div>
+              <label>SPIELER</label>
+              <div id="player-list" class="player-list"></div>
+              <button id="add-player" class="add-player">＋ Spieler hinzufügen</button>
+            </div>
+            <div class="party-poster">
+              <div class="poster-ring"><span>VS</span></div>
+              <p>PASS THE<br /><strong>GLOVES</strong></p>
+              <small>Gleicher Song · Gleiche Sequenz · Fairer Fight</small>
+              <button id="start-party" class="primary-btn"><span>Party starten</span><b>→</b></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="game-screen" class="screen game-screen">
+          <div class="game-hud">
+            <div class="hud-left">
+              <button id="exit-game" class="hud-button">← Ende</button>
+              <div><small id="hud-mode">BEAT MACHINE</small><strong id="hud-track">PulseForge Demo</strong></div>
+            </div>
+            <div class="hud-center">
+              <div class="combo-label">COMBO</div>
+              <strong id="combo-value">0</strong><span>x</span>
+            </div>
+            <div class="hud-right">
+              <div><small>SCORE</small><strong id="score-value">000000</strong></div>
+              <button id="pause-game" class="hud-button" aria-label="Pause">Ⅱ</button>
+            </div>
+          </div>
+          <div class="game-meters">
+            <div class="accuracy-meter"><span id="accuracy-fill"></span></div>
+            <small><b id="accuracy-value">100%</b> ACCURACY</small>
+          </div>
+          <div id="fight-bars" class="fight-bars hidden">
+            <div><span>YOU</span><i><b id="player-health"></b></i></div>
+            <div><span>RIVAL</span><i><b id="rival-health"></b></i></div>
+          </div>
+          <div id="countdown" class="countdown hidden"><span>3</span><small>GET READY</small></div>
+          <div id="hit-feedback" class="hit-feedback">PERFECT</div>
+          <div class="game-bottom">
+            <div class="beat-timeline"><i id="beat-progress"></i></div>
+            <div class="game-help"><span>CLICK / TAP</span><span>1–6 / A–L</span><span>SPACE = AUTO TARGET</span><span>P = PAUSE</span></div>
+            <button id="enter-xr" class="xr-btn"><i></i><span>IN VR BOXEN</span></button>
+          </div>
+          <div id="pause-overlay" class="pause-overlay hidden">
+            <small>TRAINING PAUSIERT</small>
+            <h2>ATME <em>DURCH.</em></h2>
+            <button id="resume-game" class="primary-btn"><span>Weiter</span><b>→</b></button>
+          </div>
+        </section>
+
+        <section id="results-screen" class="screen results-screen">
+          <div class="result-card glass-panel">
+            <p class="eyebrow"><span>04</span> SESSION COMPLETE</p>
+            <div id="result-grade" class="result-grade">A</div>
+            <h2 id="result-title">STARKER <em>FIGHT.</em></h2>
+            <div class="result-score"><small>FINAL SCORE</small><strong id="result-score">000000</strong></div>
+            <div class="result-stats">
+              <div><strong id="result-accuracy">0%</strong><small>Accuracy</small></div>
+              <div><strong id="result-combo">0x</strong><small>Best Combo</small></div>
+              <div><strong id="result-perfect">0</strong><small>Perfect</small></div>
+              <div><strong id="result-power">0</strong><small>Ø Power</small></div>
+            </div>
+            <div id="party-ranking" class="party-ranking hidden"></div>
+            <div class="result-actions">
+              <button id="result-home" class="secondary-btn">Zum Menü</button>
+              <button id="play-again" class="primary-btn"><span>Noch einmal</span><b>↻</b></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <input id="audio-input" type="file" accept="audio/*" multiple hidden />
+      <div id="analyzing" class="analyzing hidden" role="status">
+        <div class="scan-disc"><i></i></div>
+        <strong id="analyzing-title">TRACK WIRD ANALYSIERT</strong>
+        <span id="analyzing-file">Energie · Tempo · Beatgrid</span>
+      </div>
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

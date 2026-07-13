@@ -1,0 +1,12 @@
+{
+  "steps": [
+    { "buttons": [], "frames": 200 },
+    { "buttons": [], "frames": 35 },
+    { "buttons": ["space"], "frames": 1 },
+    { "buttons": [], "frames": 28 },
+    { "buttons": ["space"], "frames": 1 },
+    { "buttons": [], "frames": 28 },
+    { "buttons": ["space"], "frames": 1 },
+    { "buttons": [], "frames": 10 }
+  ]
+}
